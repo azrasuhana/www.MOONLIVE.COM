@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #0d0d0d, #1a001a);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* STARS BACKGROUND */
+body::before {
+    content: '';
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('') repeat;
+    top: 0; left: 0;
+    opacity: 0.15;
+    z-index: -1;
+}
+
+/* NAVIGATION */
+nav {
+    text-align: center;
+    background: rgba(17, 0, 17, 0.9);
+    padding: 20px;
+    box-shadow: 0 0 20px #ff2f92, 0 0 40px #ff77b7;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #ff2f92;
+    border-image: linear-gradient(to right, #ff2f92, #ff77b7, #a600ff) 1;
+}
+
+nav a {
+    color: #ff2f92;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    transition: all 0.3s ease-in-out;
+    text-shadow: 0 0 5px #ff2f92;
+}
+
+nav a:hover {
+    color: #fff;
+    text-shadow: 0 0 15px #ff2f92, 0 0 25px #ff77b7, 0 0 35px #a600ff;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 100px 20px 60px 20px;
+    position: relative;
+}
+
+h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: #ff2f92;
+    font-size: 64px;
+    text-shadow: 0 0 10px #ff2f92, 0 0 25px #ff77b7, 0 0 40px #a600ff;
+}
+
+h2 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: #ff77b7;
+    font-size: 36px;
+    margin-top: 10px;
+    text-shadow: 0 0 10px #ff77b7, 0 0 25px #ff2f92, 0 0 40px #a600ff;
+}
+
+.tagline {
+    font-style: italic;
+    color: #ff77b7;
+    font-size: 22px;
+    margin-top: 15px;
+    text-shadow: 0 0 10px #ff77b7, 0 0 20px #ff2f92;
+    animation: glowText 2s infinite alternate;
+}
+
+@keyframes glowText {
+    from { text-shadow: 0 0 5px #ff77b7, 0 0 15px #ff2f92; }
+    to { text-shadow: 0 0 20px #ff2f92, 0 0 30px #ff77b7, 0 0 40px #a600ff; }
+}
+
+/* SECTION CARDS */
+section {
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.card {
+    border: 2px solid #ff2f92;
+    padding: 35px;
+    margin: 35px auto;
+    max-width: 800px;
+    border-radius: 20px;
+    background: rgba(255, 47, 146, 0.07);
+    box-shadow: 0 0 20px #ff2f92, 0 0 35px #ff77b7, 0 0 50px #a600ff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 0 35px #ff2f92, 0 0 50px #ff77b7, 0 0 70px #a600ff;
+}
+
+/* VIDEO */
+video {
+    max-width: 30%;
+    border-radius: 15px;
+    box-shadow: 0 0 30px #ff2f92, 0 0 50px #ff77b7, 0 0 70px #a600ff;
+}
+
+/* SYMBOLS DECORATION */
+.symbol {
+    font-size: 45px;
+    margin: 0 5px;
+    text-shadow: 0 0 15px #ff2f92, 0 0 30px #ff77b7;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ff2f92, 0 0 15px #ff77b7; }
+    to { text-shadow: 0 0 25px #ff2f92, 0 0 50px #ff77b7, 0 0 70px #a600ff; }
+}
+
+/* BUTTON */
+.glow-btn {
+    background: linear-gradient(45deg, #ff2f92, #ff77b7, #a600ff);
+    color: #fff;
+    padding: 18px 35px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-shadow: 0 0 10px #fff;
+    box-shadow: 0 0 20px #ff2f92, 0 0 40px #ff77b7, 0 0 60px #a600ff;
+    transition: all 0.4s ease-in-out;
+    margin-top: 20px;
+}
+
+.glow-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 50px #ff2f92, 0 0 80px #ff77b7, 0 0 100px #a600ff;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    padding-top: 100px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9);
+    text-align: center;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 60%;
+    max-width: 600px;
+    border-radius: 15px;
+    box-shadow: 0 0 50px #ff2f92,0 0 80px #ff77b7;
+    animation: fadeIn 0.5s;
+}
+
+#caption {
+    text-align: center;
+    color: #ff77b7;
+    padding: 15px;
+    font-size: 18px;
+    text-shadow: 0 0 10px #ff2f92;
+}
+
+.close {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 0 0 10px #ff2f92;
+}
+
+/* CSS only modal open */
+.modal:target {
+    display: block;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {opacity: 0;} 
+  to {opacity: 1;}
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    padding-top: 100px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9);
+    text-align: center;
+}
+
+/* Show modal when target */
+.modal:target {
+    display: block;
+}
+
+.modal-content {
+    display: inline-block;
+    background-color: rgba(17,0,17,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 0 50px #ff2f92, 0 0 80px #ff77b7;
+    color: #fff;
+    text-align: left;
+}
+
+.modal-content input, .modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.modal-content input:focus, .modal-content textarea:focus {
+    outline: 2px solid #ff2f92;
+}
+
+.close {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 0 0 10px #ff2f92;
+}
+
+.close:hover {
+    color: #ff77b7;
+}
+
+button.glow-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+}
+
+/* Poster Card Styling */
+.poster-card {
+    border: 2px solid #ff2f92;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 700px;
+    border-radius: 20px;
+    background: rgba(255, 47, 146, 0.08);
+    box-shadow: 0 0 25px #ff2f92, 0 0 40px #ff77b7, 0 0 60px #a600ff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.poster-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 0 40px #ff2f92, 0 0 60px #ff77b7, 0 0 80px #a600ff;
+}
+
+.poster-card img {
+    width: 80%;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ff2f92, 0 0 35px #ff77b7;
+    margin-bottom: 15px;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;        /* sesuaikan saiz gambar */
+    max-width: 800px;
+    border-radius: 15px;
+    box-shadow: 0 0 40px #ff2f92,0 0 60px #ff77b7;
+    animation: fadeIn 0.5s;
+}
+
+#caption {
+    color: #ff77b7;
+    text-align: center;
+    font-size: 18px;
+    padding: 15px;
+    text-shadow: 0 0 10px #ff2f92;
+}
+
+.close {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 0 0 10px #ff2f92;
+}
+
+/* Merchandise Poster */
+.poster-card {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255, 47, 146, 0.08);
+    border: 2px solid #ff2f92;
+    box-shadow: 0 0 30px #ff2f92, 0 0 50px #ff77b7;
+}
+
+.poster-card img {
+    width: 60%;
+    max-width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #ff2f92, 0 0 40px #ff77b7;
+    margin: 20px 0;
+}
+
+.poster-card p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #fff;
+}
+
+.brochure-section {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(to bottom, #000000, #1a0010);
+}
+
+.brochure-section h1 {
+    color: #ff2f92;
+    font-size: 40px;
+    text-shadow: 0 0 15px #ff2f92, 0 0 30px #ff77b7;
+}
+
+.brochure-card {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(255, 47, 146, 0.08);
+    border: 2px solid #ff2f92;
+    box-shadow: 0 0 30px #ff2f92;
+}
+
+.brochure-card img {
+    width: 80%;
+    max-width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #ff2f92, 0 0 40px #ff77b7;
+    margin-bottom: 20px;
+}
+
+.brochure-card p {
+    color: white;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(17, 0, 17, 0.95);
+    text-align: center;
+    padding: 25px;
+    font-size: 15px;
+    color: #ff77b7;
+    text-shadow: 0 0 10px #ff77b7, 0 0 20px #ff2f92;
+}
